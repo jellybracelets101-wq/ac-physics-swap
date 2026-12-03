@@ -1,0 +1,8 @@
+dist/
+build/
+Output/
+out/
+*.spec
+__pycache__/
+ac_physics_swap_settings.json
+AC Physics Swap Library/
