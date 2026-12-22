@@ -26,7 +26,7 @@ import threading
 import queue
 
 APP_NAME = "AC Physics Swap"
-APP_VERSION = "4.1"
+APP_VERSION = "4.2"
 
 # =============================================================================
 # Translations
@@ -81,7 +81,7 @@ STR = {
         "keep.track": "Keep %s's track width (wheels stay inside the body)",
         "keep.camera": "Keep %s's cockpit view & driver position",
         "keep.visual": "Keep %s's lights, dashboard & mirrors",
-        "tip.geometry": "car.ini: GRAPHICS_OFFSET, GRAPHICS_PITCH_ROTATION\nsuspensions.ini: WHEELBASE, CG_LOCATION, [GRAPHICS_OFFSETS]",
+        "tip.geometry": "car.ini: GRAPHICS_OFFSET, GRAPHICS_PITCH_ROTATION\nsuspensions.ini: WHEELBASE, CG_LOCATION, [GRAPHICS_OFFSETS],\n[FRONT]/[REAR] BASEY + BASE_R_OFFSET",
         "tip.track": "suspensions.ini: [FRONT]/[REAR] TRACK and RIM_OFFSET",
         "tip.camera": "car.ini [GRAPHICS] and driver3d.ini",
         "tip.visual": "lights, dash instruments, mirrors, colliders, LODs, wipers...",
@@ -251,7 +251,7 @@ STR = {
         "keep.track": "Сохранить ширину колеи (%s) - колёса не торчат из кузова",
         "keep.camera": "Сохранить вид из кокпита и посадку пилота (%s)",
         "keep.visual": "Сохранить фары, приборы и зеркала (%s)",
-        "tip.geometry": "car.ini: GRAPHICS_OFFSET, GRAPHICS_PITCH_ROTATION\nsuspensions.ini: WHEELBASE, CG_LOCATION, [GRAPHICS_OFFSETS]",
+        "tip.geometry": "car.ini: GRAPHICS_OFFSET, GRAPHICS_PITCH_ROTATION\nsuspensions.ini: WHEELBASE, CG_LOCATION, [GRAPHICS_OFFSETS],\n[FRONT]/[REAR] BASEY + BASE_R_OFFSET",
         "tip.track": "suspensions.ini: [FRONT]/[REAR] TRACK и RIM_OFFSET",
         "tip.camera": "car.ini [GRAPHICS] и driver3d.ini",
         "tip.visual": "фары, приборы, зеркала, коллайдеры, LOD, дворники...",
@@ -456,7 +456,7 @@ STR["fr"] = {
     "keep.track": "Garder la voie (%s) - les roues restent dans la carrosserie",
     "keep.camera": "Garder la vue cockpit et la position du pilote (%s)",
     "keep.visual": "Garder les phares, le tableau de bord et les rétros (%s)",
-    "tip.geometry": "car.ini : GRAPHICS_OFFSET, GRAPHICS_PITCH_ROTATION\nsuspensions.ini : WHEELBASE, CG_LOCATION, [GRAPHICS_OFFSETS]",
+    "tip.geometry": "car.ini : GRAPHICS_OFFSET, GRAPHICS_PITCH_ROTATION\nsuspensions.ini : WHEELBASE, CG_LOCATION, [GRAPHICS_OFFSETS],\n[FRONT]/[REAR] BASEY + BASE_R_OFFSET",
     "tip.track": "suspensions.ini : [FRONT]/[REAR] TRACK et RIM_OFFSET",
     "tip.camera": "car.ini [GRAPHICS] et driver3d.ini",
     "tip.visual": "phares, instruments, rétroviseurs, colliders, LOD, essuie-glaces...",
@@ -636,7 +636,7 @@ STR["es"] = {
     "keep.track": "Mantener el ancho de vía (%s) - las ruedas no sobresalen",
     "keep.camera": "Mantener la vista de cabina y la posición del piloto (%s)",
     "keep.visual": "Mantener luces, salpicadero y retrovisores (%s)",
-    "tip.geometry": "car.ini: GRAPHICS_OFFSET, GRAPHICS_PITCH_ROTATION\nsuspensions.ini: WHEELBASE, CG_LOCATION, [GRAPHICS_OFFSETS]",
+    "tip.geometry": "car.ini: GRAPHICS_OFFSET, GRAPHICS_PITCH_ROTATION\nsuspensions.ini: WHEELBASE, CG_LOCATION, [GRAPHICS_OFFSETS],\n[FRONT]/[REAR] BASEY + BASE_R_OFFSET",
     "tip.track": "suspensions.ini: [FRONT]/[REAR] TRACK y RIM_OFFSET",
     "tip.camera": "car.ini [GRAPHICS] y driver3d.ini",
     "tip.visual": "luces, instrumentos, retrovisores, colliders, LOD, limpiaparabrisas...",
@@ -1239,7 +1239,7 @@ STR["it"] = {
     'keep.track': 'Mantieni la carreggiata (%s) - le ruote restano dentro la carrozzeria',
     'keep.camera': 'Mantieni la vista abitacolo e la posizione del pilota (%s)',
     'keep.visual': 'Mantieni luci, cruscotto e specchietti (%s)',
-    'tip.geometry': 'car.ini: GRAPHICS_OFFSET, GRAPHICS_PITCH_ROTATION\nsuspensions.ini: WHEELBASE, CG_LOCATION, [GRAPHICS_OFFSETS]',
+    'tip.geometry': 'car.ini: GRAPHICS_OFFSET, GRAPHICS_PITCH_ROTATION\nsuspensions.ini: WHEELBASE, CG_LOCATION, [GRAPHICS_OFFSETS],\n[FRONT]/[REAR] BASEY + BASE_R_OFFSET',
     'tip.track': 'suspensions.ini: [FRONT]/[REAR] TRACK e RIM_OFFSET',
     'tip.camera': 'car.ini [GRAPHICS] e driver3d.ini',
     'tip.visual': 'luci, strumenti, specchietti, collider, LOD, tergicristalli...',
@@ -1510,7 +1510,7 @@ STR["pt"] = {
     'keep.track': 'Manter a bitola (%s) - as rodas ficam dentro da carroceria',
     'keep.camera': 'Manter a visão do cockpit e a posição do piloto (%s)',
     'keep.visual': 'Manter luzes, painel e retrovisores (%s)',
-    'tip.geometry': 'car.ini: GRAPHICS_OFFSET, GRAPHICS_PITCH_ROTATION\nsuspensions.ini: WHEELBASE, CG_LOCATION, [GRAPHICS_OFFSETS]',
+    'tip.geometry': 'car.ini: GRAPHICS_OFFSET, GRAPHICS_PITCH_ROTATION\nsuspensions.ini: WHEELBASE, CG_LOCATION, [GRAPHICS_OFFSETS],\n[FRONT]/[REAR] BASEY + BASE_R_OFFSET',
     'tip.track': 'suspensions.ini: [FRONT]/[REAR] TRACK e RIM_OFFSET',
     'tip.camera': 'car.ini [GRAPHICS] e driver3d.ini',
     'tip.visual': 'luzes, instrumentos, retrovisores, colliders, LODs, limpadores...',
@@ -1798,6 +1798,8 @@ KEY_RULES = {
                 ("BASIC", "GRAPHICS_OFFSET", "geometry"),
                 ("BASIC", "GRAPHICS_PITCH_ROTATION", "geometry")],
     "suspensions.ini": [("BASIC", "WHEELBASE", "geometry"), ("BASIC", "CG_LOCATION", "geometry"),
+                        ("FRONT", "BASEY", "geometry"), ("REAR", "BASEY", "geometry"),
+                        ("FRONT", "BASE_R_OFFSET", "geometry"), ("REAR", "BASE_R_OFFSET", "geometry"),
                         ("FRONT", "TRACK", "track"), ("REAR", "TRACK", "track"),
                         ("FRONT", "RIM_OFFSET", "track"), ("REAR", "RIM_OFFSET", "track")],
 }
