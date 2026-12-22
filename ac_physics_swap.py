@@ -26,7 +26,7 @@ import threading
 import queue
 
 APP_NAME = "AC Physics Swap"
-APP_VERSION = "4.2"
+APP_VERSION = "4.3"
 
 # =============================================================================
 # Translations
@@ -1735,6 +1735,25 @@ STR["pt"] = {
     'set.setups': 'PASTA DE ACERTOS',
     'set.setups_none': 'Não encontrada - clique em Alterar e escolha Documents\\Assetto Corsa\\setups',
 }
+STR["en"].update({"log.acd_preferred": "  '%s' has both data.acd and a data folder - using data.acd, like the game does.",
+    "log.acd_fallback": "  Could not read the data.acd of '%s' - using its data folder instead.",
+    "m.incomplete": "The physics files of '%s' look incomplete (missing: %s).\n\nThe game is probably using a different copy of them. Nothing was changed - try unpacking the car again in Content Manager, or reinstall the car."})
+STR["fr"].update({"log.acd_preferred": "  '%s' a un data.acd et un dossier data - utilisation de data.acd, comme le jeu.",
+    "log.acd_fallback": "  Impossible de lire le data.acd de '%s' - utilisation de son dossier data.",
+    "m.incomplete": "Les fichiers de physique de '%s' semblent incomplets (manque : %s).\n\nLe jeu utilise probablement une autre copie. Rien n'a été modifié - décompressez à nouveau la voiture dans Content Manager, ou réinstallez-la."})
+STR["es"].update({"log.acd_preferred": "  '%s' tiene data.acd y una carpeta data - se usa data.acd, como el juego.",
+    "log.acd_fallback": "  No se pudo leer el data.acd de '%s' - se usa su carpeta data.",
+    "m.incomplete": "Los archivos de física de '%s' parecen incompletos (falta: %s).\n\nEl juego probablemente usa otra copia. No se cambió nada - vuelve a desempaquetar el coche en Content Manager o reinstálalo."})
+STR["it"].update({"log.acd_preferred": "  '%s' ha sia data.acd sia una cartella data - uso data.acd, come il gioco.",
+    "log.acd_fallback": "  Impossibile leggere il data.acd di '%s' - uso la sua cartella data.",
+    "m.incomplete": "I file di fisica di '%s' sembrano incompleti (manca: %s).\n\nIl gioco probabilmente usa un'altra copia. Non è stato cambiato nulla - estrai di nuovo l'auto in Content Manager o reinstallala."})
+STR["pt"].update({"log.acd_preferred": "  '%s' tem data.acd e uma pasta data - usando data.acd, como o jogo.",
+    "log.acd_fallback": "  Não foi possível ler o data.acd de '%s' - usando a pasta data.",
+    "m.incomplete": "Os arquivos de física de '%s' parecem incompletos (falta: %s).\n\nO jogo provavelmente usa outra cópia. Nada foi alterado - descompacte o carro de novo no Content Manager ou reinstale o carro."})
+STR["ru"].update({"log.acd_preferred": "  У '%s' есть и data.acd, и папка data - используется data.acd, как в игре.",
+    "log.acd_fallback": "  Не удалось прочитать data.acd машины '%s' - используется папка data.",
+    "m.incomplete": "Файлы физики '%s' выглядят неполными (нет: %s).\n\nВероятно, игра использует другую копию. Ничего не изменено - распакуйте машину заново в Content Manager или переустановите её."})
+
 
 
 def tr(key, *args):
@@ -2186,19 +2205,54 @@ def read_files(folder):
     return out
 
 
+def check_complete(car, files):
+    """Stop before building a broken car from half-empty physics files."""
+    missing = []
+    car_ini = to_lines(files["car.ini"][1]) if "car.ini" in files else None
+    sus_ini = to_lines(files["suspensions.ini"][1]) if "suspensions.ini" in files else None
+    if car_ini is None:
+        missing.append("car.ini")
+    elif section_range(car_ini, "BASIC") is None:
+        missing.append("[BASIC] in car.ini")
+    elif get_value(car_ini, "BASIC", "TOTALMASS") is None:
+        missing.append("TOTALMASS in car.ini")
+    if sus_ini is None:
+        missing.append("suspensions.ini")
+    elif get_value(sus_ini, "BASIC", "WHEELBASE") is None:
+        missing.append("WHEELBASE in suspensions.ini")
+    if missing:
+        raise SwapError(tr("m.incomplete", car, ", ".join(missing)))
+
+
 def read_car_data(ac_root, car, log):
-    """Returns (files, subdirs, packed). Never changes the car."""
+    """Returns (files, subdirs, packed). Never changes the car.
+
+    Like the game, a data.acd wins over a data folder: some cars ship a stripped
+    "decoy" data folder next to their real data.acd.
+    """
     car_dir = os.path.join(cars_dir(ac_root), car)
     data = os.path.join(car_dir, "data")
+    acd = os.path.join(car_dir, "data.acd")
+    if os.path.isfile(acd):
+        try:
+            raw = read_acd(acd, car)
+        except SwapError:
+            if not os.path.isdir(data):
+                raise
+            log(tr("log.acd_fallback", car))
+        else:
+            if os.path.isdir(data):
+                log(tr("log.acd_preferred", car))
+            log(tr("log.unpacked", car, len(raw)))
+            files = {n.lower(): (n, b) for n, b in raw.items()}
+            check_complete(car, files)
+            return files, [], True
     if os.path.isdir(data):
         subdirs = [os.path.join(data, d) for d in os.listdir(data)
                    if os.path.isdir(os.path.join(data, d))]
-        return read_files(data), subdirs, False
-    acd = os.path.join(car_dir, "data.acd")
-    if os.path.isfile(acd):
-        raw = read_acd(acd, car)
-        log(tr("log.unpacked", car, len(raw)))
-        return {n.lower(): (n, b) for n, b in raw.items()}, [], True
+        files = read_files(data)
+        check_complete(car, files)
+        return files, subdirs, False
     raise SwapError(f"'{car}': there is neither a data folder nor a data.acd file.")
 
 
