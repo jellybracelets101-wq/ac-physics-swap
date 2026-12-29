@@ -26,7 +26,7 @@ import threading
 import queue
 
 APP_NAME = "AC Physics Swap"
-APP_VERSION = "4.3"
+APP_VERSION = "4.4"
 
 # =============================================================================
 # Translations
@@ -1755,6 +1755,120 @@ STR["ru"].update({"log.acd_preferred": "  У '%s' есть и data.acd, и па�
     "m.incomplete": "Файлы физики '%s' выглядят неполными (нет: %s).\n\nВероятно, игра использует другую копию. Ничего не изменено - распакуйте машину заново в Content Manager или переустановите её."})
 
 
+_S44 = {
+ "en": {
+  "bk.no_backup_tag": "no backup",
+  "bk.none_for": "No backups for this car.",
+  "bk.acd_found": "Its original data.acd is still here, so the car can be fully reset to how it was.",
+  "bk.no_original": "No original copy is left in the car's folder. Use “Remove swapped files”, then reinstall the car into an empty folder.",
+  "bk.factory": "Factory reset",
+  "bk.factory_d": "Puts the car back to how it was before any change.",
+  "bk.remove": "Remove swapped files",
+  "bk.remove_d": "Moves every file this app added out of the car's folder, ready for a clean reinstall. Nothing is deleted.",
+  "bk.confirm_factory": "Reset “%s” to how it was before any change?",
+  "bk.confirm_remove": "Move all swapped files out of “%s”?\n\nReinstall the car afterwards, or it may not load. The files are kept in:\n%s",
+  "bk.removed": "Done. Now reinstall “%s”.\n\nThe removed files are kept in:\n%s",
+  "bk.confirm_delete_original": "This is the oldest backup - the car's original.\n\nWithout it, “Back to original” can't fully restore the car. Delete it anyway?",
+  "log.factory": "Reset '%s' to its original.",
+  "log.removed": "Moved the swapped files of '%s' to %s.",
+  "m.no_original2": "No original copy of '%s' was found. Use “Remove swapped files”, then reinstall the car.",
+ },
+ "fr": {
+  "bk.no_backup_tag": "pas de sauvegarde",
+  "bk.none_for": "Aucune sauvegarde pour cette voiture.",
+  "bk.acd_found": "Son data.acd d'origine est toujours là, la voiture peut donc être entièrement remise d'origine.",
+  "bk.no_original": "Aucune copie d'origine dans le dossier de la voiture. Utilisez « Retirer les fichiers échangés », puis réinstallez la voiture dans un dossier vide.",
+  "bk.factory": "Remise d'origine",
+  "bk.factory_d": "Remet la voiture comme avant toute modification.",
+  "bk.remove": "Retirer les fichiers échangés",
+  "bk.remove_d": "Sort du dossier de la voiture tous les fichiers ajoutés par l'app, pour une réinstallation propre. Rien n'est supprimé.",
+  "bk.confirm_factory": "Remettre « %s » comme avant toute modification ?",
+  "bk.confirm_remove": "Retirer tous les fichiers échangés de « %s » ?\n\nRéinstallez ensuite la voiture, sinon elle risque de ne pas se charger. Les fichiers sont gardés dans :\n%s",
+  "bk.removed": "Terminé. Réinstallez maintenant « %s ».\n\nLes fichiers retirés sont gardés dans :\n%s",
+  "bk.confirm_delete_original": "C'est la plus ancienne sauvegarde - l'origine de la voiture.\n\nSans elle, « Revenir à l'origine » ne peut pas tout restaurer. La supprimer quand même ?",
+  "log.factory": "'%s' remise d'origine.",
+  "log.removed": "Fichiers échangés de '%s' déplacés vers %s.",
+  "m.no_original2": "Aucune copie d'origine de '%s' trouvée. Utilisez « Retirer les fichiers échangés », puis réinstallez la voiture.",
+ },
+ "es": {
+  "bk.no_backup_tag": "sin copia",
+  "bk.none_for": "No hay copias de este coche.",
+  "bk.acd_found": "Su data.acd original sigue aquí, así que el coche puede volver por completo a como era.",
+  "bk.no_original": "No queda ninguna copia original en la carpeta del coche. Usa «Quitar archivos cambiados» y reinstala el coche en una carpeta vacía.",
+  "bk.factory": "Restablecer de fábrica",
+  "bk.factory_d": "Deja el coche como estaba antes de cualquier cambio.",
+  "bk.remove": "Quitar archivos cambiados",
+  "bk.remove_d": "Saca de la carpeta del coche todos los archivos que añadió la app, para una reinstalación limpia. No se borra nada.",
+  "bk.confirm_factory": "¿Dejar «%s» como estaba antes de cualquier cambio?",
+  "bk.confirm_remove": "¿Quitar todos los archivos cambiados de «%s»?\n\nDespués reinstala el coche o puede que no cargue. Los archivos se guardan en:\n%s",
+  "bk.removed": "Hecho. Ahora reinstala «%s».\n\nLos archivos quitados se guardan en:\n%s",
+  "bk.confirm_delete_original": "Esta es la copia más antigua: el original del coche.\n\nSin ella, «Volver al original» no puede restaurarlo del todo. ¿Borrarla igualmente?",
+  "log.factory": "'%s' restablecido al original.",
+  "log.removed": "Archivos cambiados de '%s' movidos a %s.",
+  "m.no_original2": "No se encontró ninguna copia original de '%s'. Usa «Quitar archivos cambiados» y reinstala el coche.",
+ },
+ "it": {
+  "bk.no_backup_tag": "nessun backup",
+  "bk.none_for": "Nessun backup per quest'auto.",
+  "bk.acd_found": "Il suo data.acd originale è ancora qui, quindi l'auto può tornare del tutto com'era.",
+  "bk.no_original": "Nella cartella dell'auto non c'è più una copia originale. Usa «Rimuovi file scambiati» e reinstalla l'auto in una cartella vuota.",
+  "bk.factory": "Ripristino di fabbrica",
+  "bk.factory_d": "Riporta l'auto com'era prima di qualsiasi modifica.",
+  "bk.remove": "Rimuovi file scambiati",
+  "bk.remove_d": "Sposta fuori dalla cartella dell'auto tutti i file aggiunti dall'app, per una reinstallazione pulita. Non viene cancellato nulla.",
+  "bk.confirm_factory": "Riportare «%s» com'era prima di qualsiasi modifica?",
+  "bk.confirm_remove": "Spostare tutti i file scambiati fuori da «%s»?\n\nDopo reinstalla l'auto, altrimenti potrebbe non caricarsi. I file vengono tenuti in:\n%s",
+  "bk.removed": "Fatto. Ora reinstalla «%s».\n\nI file rimossi sono tenuti in:\n%s",
+  "bk.confirm_delete_original": "Questo è il backup più vecchio: l'originale dell'auto.\n\nSenza di esso, «Torna all'originale» non può ripristinare del tutto l'auto. Eliminarlo comunque?",
+  "log.factory": "'%s' riportata all'originale.",
+  "log.removed": "File scambiati di '%s' spostati in %s.",
+  "m.no_original2": "Nessuna copia originale di '%s' trovata. Usa «Rimuovi file scambiati» e reinstalla l'auto.",
+ },
+ "pt": {
+  "bk.no_backup_tag": "sem backup",
+  "bk.none_for": "Nenhum backup para este carro.",
+  "bk.acd_found": "O data.acd original ainda está aqui, então o carro pode voltar totalmente a ser como era.",
+  "bk.no_original": "Não sobrou nenhuma cópia original na pasta do carro. Use “Remover arquivos trocados” e reinstale o carro numa pasta vazia.",
+  "bk.factory": "Restaurar de fábrica",
+  "bk.factory_d": "Deixa o carro como era antes de qualquer alteração.",
+  "bk.remove": "Remover arquivos trocados",
+  "bk.remove_d": "Tira da pasta do carro todos os arquivos que o app adicionou, para uma reinstalação limpa. Nada é excluído.",
+  "bk.confirm_factory": "Deixar “%s” como era antes de qualquer alteração?",
+  "bk.confirm_remove": "Tirar todos os arquivos trocados de “%s”?\n\nDepois reinstale o carro, senão ele pode não carregar. Os arquivos ficam guardados em:\n%s",
+  "bk.removed": "Pronto. Agora reinstale “%s”.\n\nOs arquivos removidos ficam guardados em:\n%s",
+  "bk.confirm_delete_original": "Este é o backup mais antigo: o original do carro.\n\nSem ele, “Voltar ao original” não consegue restaurar o carro por completo. Excluir mesmo assim?",
+  "log.factory": "'%s' restaurado ao original.",
+  "log.removed": "Arquivos trocados de '%s' movidos para %s.",
+  "m.no_original2": "Nenhuma cópia original de '%s' foi encontrada. Use “Remover arquivos trocados” e reinstale o carro.",
+ },
+ "ru": {
+  "bk.no_backup_tag": "нет копии",
+  "bk.none_for": "Для этой машины нет резервных копий.",
+  "bk.acd_found": "Её оригинальный data.acd всё ещё здесь, поэтому машину можно полностью вернуть к исходному виду.",
+  "bk.no_original": "В папке машины не осталось оригинальной копии. Нажмите «Убрать заменённые файлы» и переустановите машину в пустую папку.",
+  "bk.factory": "Сброс к заводским",
+  "bk.factory_d": "Возвращает машину к состоянию до любых изменений.",
+  "bk.remove": "Убрать заменённые файлы",
+  "bk.remove_d": "Переносит из папки машины все файлы, добавленные приложением, для чистой переустановки. Ничего не удаляется.",
+  "bk.confirm_factory": "Вернуть «%s» к состоянию до любых изменений?",
+  "bk.confirm_remove": "Убрать все заменённые файлы из «%s»?\n\nПотом переустановите машину, иначе она может не загрузиться. Файлы сохранятся в:\n%s",
+  "bk.removed": "Готово. Теперь переустановите «%s».\n\nУбранные файлы сохранены в:\n%s",
+  "bk.confirm_delete_original": "Это самая старая копия - оригинал машины.\n\nБез неё «Вернуть оригинал» не сможет полностью восстановить машину. Всё равно удалить?",
+  "log.factory": "'%s' возвращена к оригиналу.",
+  "log.removed": "Заменённые файлы '%s' перенесены в %s.",
+  "m.no_original2": "Оригинальная копия '%s' не найдена. Нажмите «Убрать заменённые файлы» и переустановите машину.",
+ },
+}
+for _L, _d in _S44.items():
+    STR[_L].update(_d)
+STR["en"]["bk.cars"] = "CHANGED CARS"
+STR["fr"]["bk.cars"] = "VOITURES MODIFIÉES"
+STR["es"]["bk.cars"] = "COCHES CAMBIADOS"
+STR["it"]["bk.cars"] = "AUTO MODIFICATE"
+STR["pt"]["bk.cars"] = "CARROS ALTERADOS"
+STR["ru"]["bk.cars"] = "ИЗМЕНЁННЫЕ МАШИНЫ"
+
+
 
 def tr(key, *args):
     s = STR.get(LANG[0], {}).get(key) or STR["en"].get(key, key)
@@ -3296,6 +3410,116 @@ def delete_backup(ac_root, car, backup_name):
         shutil.rmtree(sfx)
 
 
+
+# =============================================================================
+# Factory reset / remove swapped files (4.4)
+# =============================================================================
+SWAP_MARKERS = ("data_backup_", "data.acd.backup_", "data.acd.old_", "sfx_backup_", "_physics_swap_tmp_")
+
+
+def car_is_swapped(car_dir):
+    """True when this app has ever changed the car (anything it leaves behind is there)."""
+    try:
+        names = os.listdir(car_dir)
+    except OSError:
+        return False
+    return "physics_swap_log.txt" in names or any(n.startswith(SWAP_MARKERS) for n in names)
+
+
+def swapped_cars(ac_root, cars):
+    """[(car, number of backups, has original data.acd)] for every car the app has changed."""
+    out = []
+    for c in cars:
+        d = os.path.join(cars_dir(ac_root), c["folder"])
+        if car_is_swapped(d):
+            out.append((c, len(list_backups(ac_root, c["folder"])), bool(original_acds(d))))
+    return out
+
+
+def original_acds(car_dir):
+    try:
+        return sorted(f for f in os.listdir(car_dir) if f.startswith("data.acd.backup_"))
+    except OSError:
+        return []
+
+
+def removed_dir(car):
+    d = os.path.join(data_dir(), "Removed files", f"{car}_{_stamp()}")
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def _stash(src, dest_dir):
+    if os.path.exists(src):
+        shutil.move(src, os.path.join(dest_dir, os.path.basename(src)))
+        return True
+    return False
+
+
+def can_factory_reset(ac_root, car):
+    d = os.path.join(cars_dir(ac_root), car)
+    return bool(original_acds(d) or list_backups(ac_root, car))
+
+
+def factory_reset(ac_root, car, log=print):
+    """Put the car back to how it was before this app ever touched it.
+
+    Uses the car's original data.acd when the first swap put it aside (the true
+    original), otherwise the oldest data backup. Whatever is replaced is moved to
+    the app's "Removed files" folder, never deleted.
+    """
+    d = os.path.join(cars_dir(ac_root), car)
+    acds = original_acds(d)
+    backups = list_backups(ac_root, car)          # newest first
+    if not acds and not backups:
+        raise SwapError(tr("m.no_original2", car))
+    stash = removed_dir(car)
+    if acds:
+        _stash(os.path.join(d, "data"), stash)
+        _stash(os.path.join(d, "data.acd"), stash)
+        os.rename(os.path.join(d, acds[0]), os.path.join(d, "data.acd"))
+    else:
+        restore_backup(ac_root, car, backups[-1], log)
+    sfx = sorted(f for f in os.listdir(d) if f.startswith("sfx_backup_"))
+    if sfx:
+        _stash(os.path.join(d, "sfx"), stash)
+        shutil.copytree(os.path.join(d, sfx[0]), os.path.join(d, "sfx"))
+    for b in reversed(backups):                   # oldest backup that kept the CM info file
+        ub = os.path.join(d, b, "_ui_car.json")
+        if os.path.isfile(ub):
+            shutil.copy2(ub, ui_json_path(d))
+            break
+    # tidy up what the swaps left behind, so the car is truly back to stock
+    for name in os.listdir(d):
+        if name.startswith(("data.acd.backup_", "data.acd.old_", "sfx_backup_", "_physics_swap_tmp_")):
+            _stash(os.path.join(d, name), stash)
+    if not list_backups(ac_root, car):
+        _stash(os.path.join(d, "physics_swap_log.txt"), stash)
+    else:
+        _note(d, "factory reset to the original")
+    log(tr("log.factory", car))
+    if not os.listdir(stash):
+        os.rmdir(stash)
+        return None
+    return stash
+
+
+def remove_swapped_files(ac_root, car, log=print):
+    """Move every file this app added or changed out of the car folder, ready for a
+    clean reinstall of the car. Nothing is deleted."""
+    d = os.path.join(cars_dir(ac_root), car)
+    stash = removed_dir(car)
+    changed_sound = any(f.startswith("sfx_backup_") for f in os.listdir(d))
+    moved = []
+    for name in sorted(os.listdir(d)):
+        if (name.startswith(SWAP_MARKERS) or name == "physics_swap_log.txt" or name == "data"
+                or (name == "sfx" and changed_sound)):
+            if _stash(os.path.join(d, name), stash):
+                moved.append(name)
+    log(tr("log.removed", car, stash))
+    return stash, moved
+
+
 def nice_stamp(ts):
     try:
         return datetime.datetime.strptime(ts, "%Y%m%d_%H%M%S").strftime("%b %d %Y,  %I:%M %p")
@@ -4552,13 +4776,14 @@ def run_gui():
         hl = tk.Frame(head, bg=C["bg"])
         hl.pack(side="left", fill="x", expand=True)
         heading(hl, tr("bk.title"), tr("bk.sub"))
-        items = cars_with_backups(r, S["cars"]) if r else []
-        if items:
-            total = sum(backup_size(r, c["folder"], b) for c, _ in items for b in list_backups(r, c["folder"]))
+        items = swapped_cars(r, S["cars"]) if r else []
+        with_bk = [(c, n) for c, n, _ in items if n]
+        if with_bk:
+            total = sum(backup_size(r, c["folder"], b) for c, _ in with_bk for b in list_backups(r, c["folder"]))
             hr = tk.Frame(head, bg=C["bg"])
             hr.pack(side="right", anchor="n")
             tk.Label(hr, text=tr("bk.used", nice_size(total)), bg=C["bg"], fg=C["muted"], font=F["body"]).pack(anchor="e")
-            button(hr, tr("bk.cleanup"), lambda: cleanup_dialog(r, items), padx=12, pady=5).pack(anchor="e", pady=(6, 0))
+            button(hr, tr("bk.cleanup"), lambda: cleanup_dialog(r, with_bk), padx=12, pady=5).pack(anchor="e", pady=(6, 0))
         body = tk.Frame(p, bg=C["bg"])
         body.pack(fill="both", expand=True)
         left = tk.Frame(body, bg=C["bg"], width=360)
@@ -4571,66 +4796,86 @@ def run_gui():
             tk.Label(left, text=tr("bk.none"), bg=C["panel"], fg=C["muted"], font=F["body"], pady=40).pack(fill="x")
             tk.Label(right, text=tr("bk.pick"), bg=C["panel"], fg=C["muted"], font=F["body"]).pack(expand=True)
             return
-        if S["bk_car"] not in [c["folder"] for c, _ in items]:
+        if S["bk_car"] not in [c["folder"] for c, _, _ in items]:
             S["bk_car"] = items[0][0]["folder"]
-        for c, n in items:
+        for c, n, _ in items:
             active = c["folder"] == S["bk_car"]
             row = tk.Frame(left, bg=C["panel2"] if active else C["panel"], padx=14, pady=8, cursor="hand2",
                            highlightthickness=1, highlightbackground=C["accent"] if active else C["panel"])
             row.pack(fill="x", pady=(0, 4))
             t = tk.Label(row, text=c["name"], bg=row.cget("bg"), fg=C["fg"], font=F["bodyb"], anchor="w")
             t.pack(anchor="w")
-            s_ = tk.Label(row, text=tr("bk.count", n), bg=row.cget("bg"), fg=C["muted"], font=F["small"])
+            s_ = tk.Label(row, text=tr("bk.count", n) if n else tr("bk.no_backup_tag"), bg=row.cget("bg"),
+                          fg=C["muted"] if n else C["warn"], font=F["small"])
             s_.pack(anchor="w")
             for w in (row, t, s_):
                 w.bind("<Button-1>", lambda _e, f=c["folder"]: (S.__setitem__("bk_car", f), render()))
 
-        car = next(c for c, _ in items if c["folder"] == S["bk_car"])
+        car, nbk, has_acd = next(x for x in items if x[0]["folder"] == S["bk_car"])
         hdr = tk.Frame(right, bg=C["panel"])
         hdr.pack(fill="x")
         tk.Label(hdr, text=tr("bk.list", car["name"].upper()), bg=C["panel"], fg=C["accent"], font=F["h2"]).pack(side="left")
         button(hdr, tr("open_folder"), lambda: open_path(car_dir_of(car)), "ghost", padx=4, pady=0,
                font=F["small"]).pack(side="right")
-        notes = backup_notes(r, car["folder"])
         backups = list_backups(r, car["folder"])
-        if S.get("bk_sel") not in backups:
-            S["bk_sel"] = backups[0]
         lst = tk.Frame(right, bg=C["panel"])
         lst.pack(fill="both", expand=True, pady=(10, 0))
-        for b in backups[:12]:
-            active = b == S["bk_sel"]
-            row = tk.Frame(lst, bg=C["panel2"] if active else C["bg"], padx=14, pady=7, cursor="hand2",
-                           highlightthickness=1, highlightbackground=C["accent"] if active else C["bg"])
-            row.pack(fill="x", pady=(0, 4))
-            line = tk.Frame(row, bg=row.cget("bg"))
-            line.pack(fill="x")
-            t = tk.Label(line, text=("◉  " if active else "○  ") + nice_stamp(b[len("data_backup_"):]),
-                         bg=row.cget("bg"), fg=C["fg"], font=F["bodyb"], anchor="w")
-            t.pack(side="left")
-            sz = tk.Label(line, text=nice_size(backup_size(r, car["folder"], b)), bg=row.cget("bg"), fg=C["muted"], font=F["small"])
-            sz.pack(side="right")
-            s_ = tk.Label(row, text=tr("bk.what", notes.get(b, tr("bk.unknown"))), bg=row.cget("bg"), fg=C["muted"],
-                          font=F["small"], anchor="w", wraplength=520, justify="left")
-            s_.pack(anchor="w", padx=(22, 0))
-            for w in (row, line, t, sz, s_):
-                w.bind("<Button-1>", lambda _e, x=b: (S.__setitem__("bk_sel", x), render()))
+        if backups:
+            notes = backup_notes(r, car["folder"])
+            if S.get("bk_sel") not in backups:
+                S["bk_sel"] = backups[0]
+            for b in backups[:12]:
+                active = b == S["bk_sel"]
+                row = tk.Frame(lst, bg=C["panel2"] if active else C["bg"], padx=14, pady=7, cursor="hand2",
+                               highlightthickness=1, highlightbackground=C["accent"] if active else C["bg"])
+                row.pack(fill="x", pady=(0, 4))
+                line = tk.Frame(row, bg=row.cget("bg"))
+                line.pack(fill="x")
+                t = tk.Label(line, text=("◉  " if active else "○  ") + nice_stamp(b[len("data_backup_"):]),
+                             bg=row.cget("bg"), fg=C["fg"], font=F["bodyb"], anchor="w")
+                t.pack(side="left")
+                sz = tk.Label(line, text=nice_size(backup_size(r, car["folder"], b)), bg=row.cget("bg"),
+                              fg=C["muted"], font=F["small"])
+                sz.pack(side="right")
+                s_ = tk.Label(row, text=tr("bk.what", notes.get(b, tr("bk.unknown"))), bg=row.cget("bg"),
+                              fg=C["muted"], font=F["small"], anchor="w", wraplength=520, justify="left")
+                s_.pack(anchor="w", padx=(22, 0))
+                for w in (row, line, t, sz, s_):
+                    w.bind("<Button-1>", lambda _e, x=b: (S.__setitem__("bk_sel", x), render()))
+        else:
+            tk.Label(lst, text=tr("bk.none_for"), bg=C["panel"], fg=C["fg"], font=F["bodyb"], anchor="w").pack(anchor="w")
+            tk.Label(lst, text=tr("bk.acd_found") if has_acd else tr("bk.no_original"), bg=C["panel"],
+                     fg=C["good"] if has_acd else C["warn"], font=F["body"], wraplength=480, justify="left",
+                     anchor="w").pack(anchor="w", pady=(6, 0))
+
+        def done_msg(text):
+            load_cars()
+            messagebox.showinfo(APP_NAME, text)
 
         def restore():
             b = S["bk_sel"]
             if not messagebox.askyesno(APP_NAME, tr("bk.confirm_restore", car["name"], nice_stamp(b[len("data_backup_"):]))):
                 return
-            run_task(lambda: restore_backup(r, car["folder"], b, log),
-                     lambda _: (load_cars(), messagebox.showinfo(APP_NAME, tr("m.restored"))))
+            run_task(lambda: restore_backup(r, car["folder"], b, log), lambda _: done_msg(tr("m.restored")))
 
-        def original():
-            if not messagebox.askyesno(APP_NAME, tr("bk.confirm_original", car["name"])):
+        def factory():
+            if not messagebox.askyesno(APP_NAME, tr("bk.confirm_factory", car["name"])):
                 return
-            run_task(lambda: restore_original(r, car["folder"], log),
-                     lambda _: (load_cars(), messagebox.showinfo(APP_NAME, tr("m.restored"))))
+            run_task(lambda: factory_reset(r, car["folder"], log), lambda _: done_msg(tr("m.restored")))
+
+        def remove():
+            where = os.path.join(data_dir(), "Removed files")
+            if not messagebox.askyesno(APP_NAME, tr("bk.confirm_remove", car["name"], where)):
+                return
+            run_task(lambda: remove_swapped_files(r, car["folder"], log),
+                     lambda v: done_msg(tr("bk.removed", car["name"], v[0])))
 
         def delete():
             b = S["bk_sel"]
             if not messagebox.askyesno(APP_NAME, tr("bk.confirm_delete", nice_stamp(b[len("data_backup_"):]))):
+                return
+            if b == backups[-1] and not has_acd and not messagebox.askyesno(
+                    APP_NAME, tr("bk.confirm_delete_original"), icon="warning"):
                 return
             try:
                 delete_backup(r, car["folder"], b)
@@ -4642,13 +4887,26 @@ def run_gui():
         act.pack(side="bottom", fill="x", pady=(10, 0))
         row = tk.Frame(act, bg=C["panel"])
         row.pack(fill="x")
-        row.columnconfigure(0, weight=3)
-        row.columnconfigure(1, weight=2)
-        button(row, tr("bk.restore"), restore, "accent", font=F["go"], pady=14).grid(row=0, column=0, sticky="ew")
-        ob = button(row, "↺  " + tr("bk.original"), original, font=F["bodyb"], pady=14)
-        ob.grid(row=0, column=1, sticky="ew", padx=(8, 0))
-        Tip(ob, tr("bk.original_d"))
-        button(act, tr("bk.delete"), delete, "ghost", padx=0).pack(anchor="e", pady=(10, 0))
+        if backups:
+            row.columnconfigure(0, weight=3)
+            row.columnconfigure(1, weight=2)
+            button(row, tr("bk.restore"), restore, "accent", font=F["go"], pady=14).grid(row=0, column=0, sticky="ew")
+            ob = button(row, "↺  " + tr("bk.original"), factory, font=F["bodyb"], pady=14)
+            ob.grid(row=0, column=1, sticky="ew", padx=(8, 0))
+            Tip(ob, tr("bk.original_d"))
+        elif has_acd:
+            row.columnconfigure(0, weight=1)
+            fb = button(row, "↺  " + tr("bk.factory"), factory, "accent", font=F["go"], pady=14)
+            fb.grid(row=0, column=0, sticky="ew")
+            Tip(fb, tr("bk.factory_d"))
+        low = tk.Frame(act, bg=C["panel"])
+        low.pack(fill="x", pady=(10, 0))
+        rb = button(low, tr("bk.remove"), remove, "plain" if not (backups or has_acd) else "ghost",
+                    padx=12 if not (backups or has_acd) else 0)
+        rb.pack(side="left")
+        Tip(rb, tr("bk.remove_d"))
+        if backups:
+            button(low, tr("bk.delete"), delete, "ghost", padx=0).pack(side="right")
 
     def cleanup_dialog(r, items):
         win, pad = modal(tr("cl.title"), 520, 260)
